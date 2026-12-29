@@ -96,7 +96,28 @@ summary b{font-size:14px;font-weight:700}summary small{font:12px/1 var(--px);col
  .room>img{width:74%}.in{inset:0 13%}.wall{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}.wall article:nth-child(2){border-top:0}
 }
 @media(prefers-reduced-motion:no-preference){.me{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2.2%) rotate(1.2deg)}}}
-</style></head><body>
+</style></head><body><style>
+.ph figure{touch-action:manipulation;cursor:pointer;user-select:none;-webkit-touch-callout:none}
+#surprise{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:space-between;font:12px var(--px);background:linear-gradient(#fff,#eeeefa);border:1px solid #c7c5dc;box-shadow:inset 0 -2px #dedbea;border-radius:6px;padding:12px;color:#47416c}
+#surprise b{font:12px var(--pb)}
+#pop{margin:auto;width:min(92vw,420px);max-height:88dvh;padding:0;border:1px solid #83818c;border-radius:12px;background:#f8f8fb;color:#3d3949;box-shadow:0 14px 55px #15153329;font:14px/1.55 "Pretendard Variable",sans-serif}
+#pop::backdrop{background:#21193366}
+#pop header{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#fff,#dedde7);padding:7px 12px;font:13px var(--pb);position:sticky;top:0;z-index:2;border-bottom:1px solid #ccc}
+#pop header button{min-width:34px;min-height:32px;padding:0;font-size:18px}
+#pop section,#pop form{display:grid;gap:12px;min-width:0}#pop section{padding:16px}
+#pop button,#pop .go,#tools button{display:block;font:13px var(--px);padding:11px;border:1px solid #c7c6ce;border-radius:6px;text-align:center;background:white;color:#413e49}
+#pop button[type=submit],#pop .go{background:#504877;color:white}#pop input:not([type=checkbox]),#pop textarea,#pop select{font:16px/1.4 sans-serif;padding:10px;border-radius:6px;border:1px solid #ccc;width:100%;min-width:0;color:#272333;background:white}
+#pop label{font-weight:600;min-width:0}#pop .strip,#tools{display:flex;gap:6px;flex-wrap:wrap}#pop .strip>*{flex:1}
+#tools:not(:empty){margin:10px 0}#pop .oops{color:#a12e4a;white-space:pre-line}#pop .oops:empty{display:none}
+#pop .pol{width:84%;justify-self:center;padding:11px 11px 18px;background:#fff;box-shadow:0 3px 14px #2222;text-align:center;transform:rotate(-2deg);margin:6px 0;animation:printin .42s ease-out}
+.pol small{display:block;font:11px var(--px);margin:4px 0 10px;color:#6c6782}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover}.pol h3{font:18px var(--pb);margin:16px 0 8px}.pol p{word-break:keep-all;overflow-wrap:anywhere}
+#pop .album{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#pop .album button{padding:4px;font-size:11px;overflow:hidden}#pop .album img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:6px}
+#pop button:disabled{opacity:.6}.tx img{width:100%;margin:8px auto}.tx p,.cap,.bio{overflow-wrap:anywhere}.po.custom img{object-fit:cover}
+@keyframes printin{from{opacity:.1;transform:translateY(-22px) rotate(3deg)}}@media(prefers-reduced-motion:reduce){#pop .pol{animation:none}}
+</style>
+<dialog id="pop"><header><span id="label"></span><button aria-label="닫기" id="quit">×</button></header><section id="panel"></section></dialog>
+
 <div class="desk">
 <div class="frame"><div class="dash">
  <div class="tt"><b>밀퓨의 미니홈피</b><span><em id="day" style="font-style:normal"></em></span></div>
@@ -106,7 +127,7 @@ summary b{font-size:14px;font-weight:700}summary small{font:12px/1 var(--px);col
    <div class="ph"><figure><img data-i="me" alt="밀퓨 프로필 캐릭터" width="710" height="1010"></figure>
     <div><h1>밀퓨</h1><p>@mmlfu</p><div class="td"><b>today is</b>로코 중독</div></div></div>
    <p class="bio">안녕하세요, 밀퓨입니다.<br>아이디어가 떠오를 때마다 제작해요.<br>느리게 굴러가요.</p>
-   <div class="ln" id="ln"></div>
+   <div id="tools"></div><div class="ln" id="ln"></div>
   </section>
   <section class="pg">
    <div class="hd"><h2>updated news</h2><a href="#news">more</a></div>
@@ -116,7 +137,7 @@ summary b{font-size:14px;font-weight:700}summary small{font:12px/1 var(--px);col
    <div class="room"><img data-i="room" alt="코너 클라크의 방. 12번 유니폼 액자, NMSU 페넌트, 전술 화이트보드, 검은 후드티가 놓인 침대, 잔디 러그와 풋볼, 크리스마스 카드가 붙은 상자가 있다" width="1362" height="1296"><div class="in"><button class="me" id="me" aria-label="밀퓨에게 말 걸기"><img data-i="me" alt=""></button><p class="say" id="say" aria-live="polite"></p></div></div>
    <div class="hd"><h2>today's character</h2><a href="#characters">more</a></div>
    <div class="mp"><a class="lcd" id="lcd" target="_blank" rel="noopener"></a><div class="bt"><button id="pv" aria-label="이전 캐릭터"><svg viewBox="0 0 22 22"><path d="M3 4h3v14H3zM19 4v14L7 11z"/></svg></button><button id="pp"></button><button id="nx" aria-label="다음 캐릭터"><svg viewBox="0 0 22 22"><path d="M16 4h3v14h-3zM3 4v14l12-7z"/></svg></button></div><div class="pr"><i id="pr"></i></div></div>
-  </section>
+  <button id="surprise"><b>✦ 포토카드 뽑기</b><span>한 장 뽑기 →</span></button><button id="albumBtn" style="font:12px var(--px);margin:12px auto 0;display:block">♡ 내 앨범 보기</button></section>
  </div>
  <div id="characters" hidden><section class="pg"><div class="hd"><h2>character</h2></div>
   <div class="fl" id="fl" role="navigation" aria-label="골라 보기"></div><div id="out"></div><div id="groups"></div></section></div>
@@ -181,10 +202,10 @@ const patch=t=>`<svg viewBox="0 0 400 140" aria-hidden="true">${[...t].map((x,i)
 const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const chrome=t=>`<svg viewBox="0 0 400 150" aria-hidden="true"><defs><linearGradient id="cg" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset=".42" stop-color="#7cc4ff"/><stop offset=".5" stop-color="#2a5bd8"/><stop offset=".62" stop-color="#b48cff"/><stop offset="1" stop-color="#ffd0ee"/></linearGradient></defs><text x="200" y="118" text-anchor="middle" textLength="372" lengthAdjust="spacingAndGlyphs" font-family="'Black Han Sans','Gasoek One',sans-serif" font-size="132" fill="url(#cg)" stroke="#fff" stroke-width="15" stroke-linejoin="round" paint-order="stroke">${t}</text></svg>`;
 const go='<svg class="ar" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 20L20 6M8 6h12v12"/></svg>',ext='target="_blank" rel="noopener"';
-const on=c=>c.on||'caveduck',plats=Object.keys(sites).filter(p=>unichat||p!=='unichat'),sers=series.filter(s=>cast.some(c=>c.s===s.k)),n=f=>cast.filter(f).length,url=c=>sites[on(c)].ch+c.id;
+const on=c=>c.on||'caveduck',plats=Object.keys(sites).filter(p=>unichat||p!=='unichat'),sers=series.filter(s=>cast.some(c=>c.s===s.k)),n=f=>cast.filter(f).length,url=c=>c.url||sites[on(c)].ch+c.id;
 const title=c=>c.k==='isak'?patch(c.name):c.k==='doha'?chrome(c.name):c.k==='lucky'?'LUCKY 7\nHEAVEN':c.k==='co'?[...c.name].map(x=>`<span>${x}</span>`).join(''):c.name;
-const poster=(c,w)=>{const f=c.img||c.k,t=`<h2 aria-label="${c.full||c.name}">${title(c)}</h2>`,fg=c.flat?'':`<img loading="lazy" class="fg" src="${IMG[f]}" alt="${c.name} 포스터">`;
- return `<article class="${w?'wide':''}"><a href="${url(c)}" ${ext}><div class="po ${c.k}"><img loading="lazy" src="${IMG[f+'-bg']}" alt="${c.flat?c.name+' 포스터':''}">${c.k==='co'?t+fg:fg+t}</div><p class="cap"><span class="nm">${c.full||c.name}</span>${esc(c.line)}<span class="on">${sites[on(c)].name}</span></p></a></article>`};
+const poster=(c,w)=>{if(c.photo)return `<article><a href="${url(c)}" ${ext}><div class="po custom"><img src="${c.photo}" alt=""></div><p class="cap"><span class="nm">${esc(c.full)}</span>${esc(c.line)}<span class="on">${sites[on(c)].name}</span></p></a></article>`;const f=c.img||c.k,t=`<h2 aria-label="${esc(c.full||c.name)}">${title(c)}</h2>`,fg=c.flat?'':`<img loading="lazy" class="fg" src="${IMG[f]}" alt="${c.name} 포스터">`;
+ return `<article class="${w?'wide':''}"><a href="${url(c)}" ${ext}><div class="po ${c.k}"><img loading="lazy" src="${IMG[f+'-bg']}" alt="${c.flat?c.name+' 포스터':''}">${c.k==='co'?t+fg:fg+t}</div><p class="cap"><span class="nm">${esc(c.full||c.name)}</span>${esc(c.line)}<span class="on">${sites[on(c)].name}</span></p></a></article>`};
 
 const d=new Date();$('day').textContent=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('.');
 $('ln').innerHTML=plats.map(p=>`<a href="${sites[p].url}" ${ext}><b>${sites[p].name}</b><small>${n(c=>on(c)===p)}</small>${go}</a>`).join('');
@@ -196,7 +217,7 @@ let q=0;const talk=()=>{$('say').textContent=says[q++%says.length]};talk();$('me
 
 const icon={play:'<svg viewBox="0 0 22 22"><path d="M6 3v16l13-8z"/></svg>',stop:'<svg viewBox="0 0 22 22"><path d="M5 4h4v14H5zM13 4h4v14h-4z"/></svg>'};
 let at=d.getDate()%cast.length,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,bar;
-const load=k=>{at=(k+cast.length)%cast.length;const c=cast[at],s=series.find(x=>x.k===c.s);$('lcd').href=url(c);$('lcd').innerHTML=`<img src="${IMG['t-'+(c.img||c.k)]}" alt=""><span><b>${c.full&&c.k==='co'?c.full:c.name}</b><p>${esc(c.line)}</p></span>`;
+const load=k=>{at=(k+cast.length)%cast.length;const c=cast[at],s=series.find(x=>x.k===c.s);$('lcd').href=url(c);$('lcd').innerHTML=`<img src="${c.photo||IMG['t-'+(c.img||c.k)]}" alt=""><span><b>${esc(c.full||c.name)}</b><p>${esc(c.line)}</p></span>`;
  if(bar)bar.cancel();bar=$('pr').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:6500});bar.onfinish=()=>load(at+1);if(!run)bar.pause()};
 const btn=()=>{$('pp').innerHTML=run?icon.stop:icon.play;$('pp').setAttribute('aria-label',run?'멈추기':'넘겨 보기')};
 $('pp').onclick=()=>{run=!run;run?bar.play():bar.pause();btn()};$('pv').onclick=()=>load(at-1);$('nx').onclick=()=>load(at+1);btn();load(at);
@@ -217,5 +238,137 @@ const show=()=>{
 };
 addEventListener('hashchange',()=>{const f=location.hash.includes('/')||location.hash==='#characters'&&!$('characters').hidden;show();if(!f)scrollTo(0,0)});
 show();
+const host='https://mmlfu.clever-newt-9294.chatgpt.site'
+const originals=cast.slice(),defaultSays=says.slice(),all=cast.slice()
+let feed=null,session='',last='',bag=[],owned=[]
+try{owned=JSON.parse(localStorage.getItem('mmlfu.cards')||'[]');if(!Array.isArray(owned))owned=[]}catch{owned=[]}
+const messages={hun:'감자 먹으러 갈래요? 오늘은 제가 살게요.',sung:'딸기 우유 하나 남겨 놨어요. 냉장고 두 번째 칸.',co:'토요일에 와. 네 자리 빼 놨어.',lucky:'오늘의 행운을 수령하세요. 7 · 7 · 7',gun:'발자국이 두 줄이네. 여기서부터는 같이 가.',isak:'오늘 일정은 비워 두었습니다. 저랑 놀아 주실 거죠?',io:'통신 연결 완료. 이번엔 먼저 끊지 말아요.',doha:'오랜만이다. 한눈에 알아봤어.',tae:'모른 척 좀 해 줘. 나 지금 귀까지 빨개졌으니까.',ju:'베개 두 개라며. 하나만 빌려주라.'}
+const nameOf=c=>c.full||c.name,thumb=c=>c.photo||IMG['t-'+(c.img||c.k)],groupName=k=>series.find(s=>s.k===k)?.name||''
+function pop(label,body){
+ $('label').textContent=label;$('panel').innerHTML=body+'<p class="oops" id="oops" role="alert"></p>'
+ if(!$('pop').open)$('pop').showModal()
+ $('pop').scrollTop=0
+}
+$('quit').onclick=()=>$('pop').close()
+function draw(){
+ if(!bag.length)bag=cast.slice()
+ if(!bag.length)return
+ let i=Math.floor(Math.random()*bag.length)
+ if(bag[i].k===last&&bag.length>1)i=(i+1)%bag.length
+ const c=bag.splice(i,1)[0];last=c.k
+ const fresh=!owned.includes(c.k)
+ if(fresh){owned.push(c.k);try{localStorage.setItem('mmlfu.cards',JSON.stringify(owned))}catch{}}
+ card(c,fresh)
+}
+const count=()=>cast.filter(c=>owned.includes(c.k)).length+' / '+cast.length
+function card(c,fresh){
+ pop('✦ photo club · '+count(),`<div class="pol"><small>${fresh?'NEW!  ·  ':''}${groupName(c.s)}  /  No. ${String(cast.indexOf(c)+1).padStart(2,'0')}</small><img src="${thumb(c)}" alt=""><h3>${esc(nameOf(c))}</h3><p>${esc(c.message||messages[c.k]||c.line)}</p></div><a class="go" href="${url(c)}" ${ext}>캐릭터 만나러 가기 ↗</a><div class="strip"><button id="again">한 장 더</button><button id="collection">내 앨범 ♡</button></div>`)
+ $('again').onclick=draw;$('collection').onclick=album
+}
+function album(){
+ pop('내 앨범 · '+count(),'<div class="album">'+cast.map((c,i)=>owned.includes(c.k)?`<button data-card="${i}"><img src="${thumb(c)}" alt="">${esc(nameOf(c))}</button>`:'<button disabled>?</button>').join('')+'</div><small>이 브라우저에만 모아 둬요. 방문 기록과 사이트 데이터를 지우면 사라질 수 있어요.</small><button id="again">포토카드 뽑기</button>')
+ $('again').onclick=draw;document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>card(cast[b.dataset.card]))
+}
+$('surprise').onclick=draw
+$('albumBtn').onclick=album
+function renderFeed(){
+ const base=Object.fromEntries(originals.map(c=>[c.k,c]))
+ for(const [k,x] of Object.entries(feed.cards||{})){
+  const o=base[k]||{k}
+  base[k]={...o,...x,full:x.name,name:o.name||x.name,photo:x.photo?host+x.photo:'',on:x.url.includes('caveduck.io/')?'caveduck':'unichat'}
+ }
+ all.splice(0,all.length,...Object.values(base))
+ const active=all.filter(c=>!c.hidden)
+ cast.splice(0,cast.length,...(active.length?active:originals))
+ sers.splice(0,sers.length,...series.filter(s=>cast.some(c=>c.s===s.k)))
+ bag=[];load(0);show()
+ if(feed.bio){document.querySelector('.bio').innerText=feed.bio;document.querySelector('.td').innerHTML='<b>today is</b>'+esc(feed.mood)}
+ const rc=cast.find(c=>c.k===feed.roomKey)||cast.find(c=>c.k==='co')||cast[0]
+ const link=document.querySelector('.room').previousElementSibling.querySelector('a')
+ link.href=url(rc);link.textContent=nameOf(rc)+'의 방'
+ document.querySelector('.room>img').src=feed.room?host+feed.room:IMG.room
+ document.querySelector('.room>img').alt=link.textContent
+ says.splice(0,says.length,...(feed.says?.length?feed.says:defaultSays));q=0;talk()
+ const news=feed.posts
+ $('up').innerHTML=news.slice(0,4).map((x,i)=>`<a href="#news/${x.id}"><time>${x.date.slice(5)}</time>${esc(x.title)}${i?'':'<i>N</i>'}</a>`).join('')
+ $('list').innerHTML=news.map((x,i)=>`<details id="post-${x.id}" ${i?'':'open'}><summary><b>${esc(x.title)}</b><small>${x.date}</small></summary><div class="tx">${x.body.map(p=>'<p>'+ (esc(p)||'<br>')+'</p>').join('')}${x.photo?'<img loading="lazy" alt="첨부 사진" src="'+host+x.photo+'">':''}</div></details>`).join('')||'<p>아직 소식이 없어요.</p>'
+ document.querySelector('#cnt a[href="#news"] b').textContent=news.length
+ document.querySelector('#cnt a[href="#characters"] b').textContent=cast.length
+ document.querySelector('#cnt a:nth-child(2) b').textContent=sers.length
+ document.querySelectorAll('#ln small').forEach((e,i)=>e.textContent=n(c=>on(c)===plats[i]))
+ focusPost()
+}
+function focusPost(){const el=$('post-'+location.hash.split('/')[1]);if(el&&location.hash.startsWith('#news/')){for(const x of $('list').children)x.open=x===el;requestAnimationFrame(()=>el.scrollIntoView({block:'nearest'}))}}
+addEventListener('hashchange',focusPost)
+async function refresh(){const r=await fetch(host+'/feed',{cache:'no-store',credentials:'omit'});if(!r.ok)throw Error();feed=await r.json();renderFeed()}
+refresh().catch(()=>{$('tools').innerHTML='<button id="retry">최신 소식 다시 불러오기</button>';$('retry').onclick=()=>location.reload()})
+let taps=0,timer
+const trigger=document.querySelector('.ph figure')
+trigger.tabIndex=0;trigger.setAttribute('role','button');trigger.setAttribute('aria-label','밀퓨')
+trigger.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();trigger.click()}}
+trigger.onclick=()=>{clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(++taps===5){taps=0;session?menu():login()}}
+const field=(label,key,value='',max=100)=>`<label>${label}<input required name="${key}" maxlength="${max}" value="${esc(value)}"></label>`
+const area=(label,key,value='',max=15000)=>`<label>${label}<textarea name="${key}" rows="4" maxlength="${max}" required>${esc(value)}</textarea></label>`
+const photo=(label,current)=>`<label>${label}<input type=file name=photo accept="image/*"></label>${current?'<img style="max-height:130px" src="'+host+current+'" alt="현재 사진"><label><input type=checkbox name=remove> 기존 사진 지우기</label>':''}`
+const option=(k,t,s)=>`<option value="${k}" ${s===k?'selected':''}>${esc(t)}</option>`
+async function post(op,f=new FormData()){
+ f.set('op',op);f.set('sid',session);f.set('rev',feed?.rev||'')
+ const r=await fetch(host+'/edit',{method:'POST',body:f,credentials:'omit'})
+ if(!r.ok){
+ if(r.status===403)session=''
+ throw Error(({403:'비밀번호를 확인하거나 다시 로그인해 주세요.',428:'아래 비밀번호 설정에서 먼저 등록해 주세요.',409:'다른 곳에서 수정됐어요. 내용을 복사하고 새로고침해 주세요.',422:'새 캐릭터는 사진이 필요해요.',429:'잠시 후 다시 시도해 주세요. 최대 5분 걸려요.',400:'입력값과 캐릭터 주소를 확인해 주세요.'})[r.status]||'저장하지 못했어요. 연결을 확인해 주세요.')
+ }
+ return r.json()
+}
+function form(label,inputs,action,save='저장'){
+ pop(label,'<form id="settings">'+inputs+'<button type="submit">'+save+'</button></form>')
+ $('settings').onsubmit=async e=>{
+ e.preventDefault();const btn=e.submitter||e.target.querySelector('[type=submit]')
+ btn.disabled=true;$('oops').textContent=''
+ try{
+ const f=new FormData(e.target),file=f.get('photo')
+ if(file?.size){
+ const im=new Image();im.src=URL.createObjectURL(file);await im.decode()
+ const canvas=document.createElement('canvas'),s=Math.min(1,1600/Math.max(im.width,im.height))
+ canvas.width=im.width*s;canvas.height=im.height*s
+ const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height)
+ f.set('photo',await new Promise(r=>canvas.toBlob(r,'image/jpeg',.9)),'image.jpg');f.delete('remove')
+ }else f.delete('photo')
+ await action(f)
+ }catch(err){if($('oops'))$('oops').textContent=err.message}finally{btn.disabled=false}
+ }
+}
+function login(){
+ form('밀퓨 전용 ✦','<label>편집 비밀번호<input type=password name=pass autocomplete=current-password required maxlength=128></label><a href="'+host+'/setup" '+ext+'>처음 등록 · 비밀번호 변경 ↗</a>',async f=>{
+ session=(await post('login',f)).sid;await refresh();menu()
+ },'편집 시작')
+}
+function menu(msg=''){
+ if(!session)return login()
+ pop('밀퓨의 작업실',`<b>${msg||'어디를 꾸밀까?'}</b><button id="profileEdit">프로필 · 미니룸 · 말풍선</button><button id="write">+ 새 소식 쓰기</button><select id="editNews"><option value="">소식 수정 · 삭제</option>${feed.posts.map((x,i)=>option(i,x.title,-1)).join('')}</select><button id="newCard">+ 새 캐릭터 등록</button><select id="editChar"><option value="">캐릭터 · 포토카드 수정</option>${all.map((x,i)=>option(i,(x.hidden?'[숨김] ':'')+nameOf(x),-1)).join('')}</select><small>저장하면 방문자에게 공개돼요. 편집 권한은 한 시간 동안 유지돼요.</small><button id="outBtn">로그아웃</button>`)
+ $('write').onclick=()=>write();$('newCard').onclick=()=>character();$('profileEdit').onclick=profile
+ $('editNews').onchange=e=>{if(e.target.value)write(feed.posts[e.target.value])}
+ $('editChar').onchange=e=>{if(e.target.value)character(all[e.target.value])}
+ $('outBtn').onclick=async()=>{try{await post('logout')}catch{}session='';$('pop').close()}
+}
+async function save(op,f,id=''){
+ if(id)f.set('id',id)
+ await post(op,f)
+ try{await refresh();menu('저장했어요 ♡')}catch{pop('저장 완료','최신 내용을 보려면 새로고침해 주세요.')}
+}
+function profile(){
+ form('프로필 · 미니룸',field('오늘의 기분','mood',feed.mood||'로코 중독',32)+area('소개','bio',feed.bio||document.querySelector('.bio').innerText,500)+'<label>미니룸 주인<select name=roomKey>'+cast.map(c=>option(c.k,nameOf(c),feed.roomKey||'co')).join('')+'</select></label>'+photo('미니룸 사진',feed.room)+area('말풍선 · 한 줄에 하나씩','says',says.join('\n'),800),f=>save('profile',f))
+}
+function write(x){
+ form('소식',field('제목','title',x?.title)+area('내용','body',x?.body.join('\n'))+photo('사진',x?.photo)+(x?'<button id="del" type=button>이 소식 삭제</button>':''),f=>save('post',f,x?.id))
+ if(x)$('del').onclick=async()=>{if(confirm('이 소식을 삭제할까요?'))try{await save('delete',new FormData(),x.id)}catch(e){$('oops').textContent=e.message}}
+}
+function character(c){
+ form('캐릭터 · 포토카드',field('표시 이름','name',c?nameOf(c):'',70)+field('한 줄 소개','line',c?.line,200)+field('유니챗 · 케이브덕 주소','url',c?url(c):'',500)+'<label>시리즈<select name=group>'+series.map(s=>option(s.k,s.name,c?.s)).join('')+'</select></label>'+area('포토카드에 들어갈 한마디','message',c?.message||messages[c?.k]||c?.line||'',200)+photo('대표 이미지 · 세로 4:5 권장',feed.cards[c?.k]?.photo)+(c?'<label><input type=checkbox name=hide '+(c.hidden?'checked':'')+'> 목록과 뽑기에서 숨기기</label>':''),f=>{
+ if(f.has('hide')&&!cast.some(x=>x.k!==c?.k))throw Error('한 명 이상 남겨 주세요.')
+ return save('card',f,c?.k)
+ })
+}
+
 }
 </script></body></html>
