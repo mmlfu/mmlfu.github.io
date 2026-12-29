@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>밀퓨의 미니홈피</title>
+<meta name="description" content="캐릭터 제작자 밀퓨의 미니홈피. 첫 화면에 프로필, 플랫폼 링크, 최근 소식, 신작 캐릭터의 방으로 꾸민 미니룸, 캐릭터를 넘겨 보는 플레이어가 있다. 옆 탭으로 캐릭터와 소식을 본다. 2000년대 미니홈피와 Y2K 바탕화면 느낌, 연한 회색 한 톤에 얇은 선과 작은 픽셀 글씨. 크리에이터 홈페이지, 링크 모음, 공지 페이지.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gasoek-one@5.2.8/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hahmlet@5.2.8/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dokdo@5.2.7/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5.2.8/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bagel-fat-one@5.2.7/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5.2.8/index.css">
+<style>
+@font-face{font-family:Galmuri;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Galmuri B";src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#3a3b3d;--mu:#717276;--ln:#d5d6d8;--co:#3f4044;--px:Galmuri,"Pretendard Variable",sans-serif;--pb:"Galmuri B",Galmuri,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#eeeeef}
+body{margin:0;color:var(--ink);font:14px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;min-height:100vh;background:radial-gradient(circle,#ffffff 1px,#0000 1.4px) 0 0/14px 14px,linear-gradient(#e6e7e8,#f6f6f7 70%,#ebeced)}
+img{display:block;max-width:100%;height:auto}p,h1,h2{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;padding:0;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+
+.desk{max-width:920px;margin:auto;padding:max(16px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr) 34px}
+.frame{background:#dcdddf;border:1px solid #c0c1c4;border-radius:12px;padding:4px}
+.dash{border:1px dashed #ffffff;border-radius:9px;padding:7px}
+.tt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:1px 4px 7px;font:12px/1.5 var(--px)}.tt b{font:400 12px/1.5 var(--pb);color:var(--co)}.tt span{color:#616264}
+.pg{background:#ffffff;border:1px solid #cacbcd;border-radius:7px;padding:14px}
+.pg+.pg{margin-top:9px;position:relative}
+.pg+.pg::before{content:"";position:absolute;inset:-16px 40px auto;height:22px;background:linear-gradient(90deg,#0000 calc(50% - 2.5px),#b1b1b4 0 calc(50% - 1.5px),#ffffff 0 calc(50% + 1.5px),#b1b1b4 0 calc(50% + 2.5px),#0000 0) 50% 0/64px 22px repeat-x}
+
+.tabs{position:sticky;top:64px;align-self:start;margin-top:54px;display:grid;gap:3px}
+.tabs a{display:grid;place-items:center;width:28px;min-height:74px;writing-mode:vertical-rl;font:12px/1 var(--px);color:#616264;background:#dcdddf;border:1px solid #c0c1c4;border-left:0;border-radius:0 7px 7px 0}
+.tabs a[aria-current]{background:#ffffff;color:var(--co);margin-left:-1px;width:29px;font-family:var(--pb)}
+
+.ph{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
+.ph figure{margin:0;border:1px solid var(--ln);border-radius:4px;background:#f8f8f8;padding:7px 4px 3px}.ph figure img{width:76px;margin:auto}
+.ph h1{font:400 24px/1.2 var(--pb)}.ph h1+p{font:12px/1.6 var(--px);color:var(--mu)}
+.td{margin-top:9px;padding-top:8px;border-top:1px dotted #c0c1c4;font:12px/1.6 var(--px)}.td b{font-weight:400;color:var(--co);margin-right:7px}
+.bio{margin-top:12px;font-size:13.5px;line-height:1.7}
+.ln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.ln a{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 11px;border:1px solid var(--ln);border-radius:5px;background:#fafafa}.ln b{font-size:13px;font-weight:700}.ln small{font:12px/1 var(--px);color:var(--mu);margin-right:auto}
+.ar{width:11px;height:11px;flex:none;fill:none;stroke:var(--mu);stroke-width:2.4}
+a:hover b,a:hover .nm{color:var(--co)}
+
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;border-bottom:1px solid #e9e9ea}
+.hd h2{font:400 12px/1.5 var(--pb);color:var(--co)}.hd a{font:12px/1 var(--px);color:var(--mu);padding:10px 0 9px 14px}.hd h2:only-child{padding:6px 0}
+.up a{display:flex;gap:9px;align-items:center;min-height:32px;font-size:13.5px}.up time{font:12px/1 var(--px);color:var(--mu)}.up i{font:400 12px/1 var(--pb);font-style:normal;color:var(--co)}
+.cnt{display:flex;gap:16px;margin:0 0 14px;font:12px/1 var(--px);color:var(--mu)}.cnt a{padding:9px 0}.cnt b{font-weight:400;color:var(--co)}
+.room{position:relative;border:1px solid var(--ln);border-radius:4px;overflow:hidden;background:#f6f6f7;margin-bottom:14px}
+.room>img{width:88%;margin:0 auto;aspect-ratio:907/864}
+.in{position:absolute;inset:0 6%;pointer-events:none}
+.me{position:absolute;left:36.29%;top:40.20%;width:26.24%;transform-origin:50% 96%;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.say{position:absolute;left:50%;bottom:60%;transform:translateX(-50%);width:max-content;max-width:80%;padding:4px 9px;background:#ffffff;border:1px solid #b1b1b4;border-radius:9px;font:12px/1.5 var(--px);text-align:center}
+.say::after{content:"";position:absolute;left:50%;bottom:-4px;width:6px;height:6px;background:#ffffff;border:solid #b1b1b4;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
+
+.mp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border:1px solid var(--ln);border-radius:5px;overflow:hidden;background:#fafafa}
+.lcd{display:grid;grid-template-columns:48px minmax(0,1fr);gap:11px;align-items:center;min-height:76px;padding:8px}.lcd img{width:48px;height:60px;object-fit:cover;border-radius:2px}.lcd b{display:block;font-size:13px;font-weight:700;line-height:1.4}.lcd p{font-size:12.5px;line-height:1.45;color:#616264;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bt{display:flex;padding-right:4px}.bt button{width:32px;height:44px;display:grid;place-items:center;color:var(--co)}.bt svg{width:12px;height:12px;fill:currentColor}
+.pr{grid-column:1/-1;height:2px;background:#e9e9ea}.pr i{display:block;height:100%;background:var(--co);transform:scaleX(0);transform-origin:0 0}
+
+.fl{display:flex;flex-wrap:wrap;gap:0 14px;margin-bottom:4px}.fl a{display:flex;align-items:center;min-height:36px;font-size:13px;color:var(--mu)}.fl a[aria-current]{color:var(--co);font-weight:700;box-shadow:inset 0 -1px 0 var(--co)}
+.pf{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:13px;color:var(--co)}
+.win{margin-top:12px;border:1px solid var(--ln);border-radius:5px;overflow:hidden}
+.win>header{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#f2f2f3;border-bottom:1px solid var(--ln)}.win h2{font:400 12px/1.5 var(--pb);color:var(--co)}.win header span{font:12px/1.5 var(--px);color:var(--mu)}
+.wall{display:grid;padding:0 10px}
+.wall article+article{border-top:1px solid #ededee}.wall a{display:grid;grid-template-columns:92px minmax(0,1fr);gap:13px;align-items:center;padding:10px 0}.po{border-radius:2px}
+.cap{font-size:13px;line-height:1.55;color:#616264}.nm{display:block;margin-bottom:2px;font-size:13.5px;font-weight:700;color:var(--ink)}.on{display:block;margin-top:7px;font:12px/1.5 var(--px);color:var(--mu)}
+.po{position:relative;container-type:inline-size;aspect-ratio:4/5;overflow:hidden;isolation:isolate}
+.po img{position:absolute;inset:0;width:100%;height:100%}
+.po h2{margin:0;position:absolute;font-weight:400;line-height:1;white-space:nowrap}
+.hun h2{left:3cqw;right:3cqw;bottom:2cqw;font:900 34cqw/1.05 Hahmlet,"Nanum Myeongjo",serif;letter-spacing:-.07em;color:#e0261c;mix-blend-mode:multiply}
+.lucky h2{inset:auto 0 3.5cqw;text-align:center;white-space:pre-line;font:700 9.4cqw/1.08 "Galmuri B",Galmuri,sans-serif;letter-spacing:-.03em;color:#c6f22b;text-shadow:.8cqw .8cqw 0 #ff2f9b}
+.gun h2{left:3cqw;bottom:3cqw;font:400 33cqw/1 "Black Han Sans",sans-serif;letter-spacing:-.05em;color:#fff;-webkit-text-stroke:3cqw #111018;paint-order:stroke fill}
+.isak svg{position:absolute;left:1%;bottom:1.5%;width:98%;overflow:visible}
+.isak h2{inset:0}
+.tae h2{left:5cqw;bottom:3cqw;font:400 41cqw/.9 Dokdo,"Black Han Sans",sans-serif;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:2.6cqw #5a0818;paint-order:stroke fill;transform:rotate(-5deg);transform-origin:0 100%}
+.sung h2{inset:auto 0 3cqw;text-align:center;font:400 32cqw/1 Jua,sans-serif;letter-spacing:-.04em;color:#1257e6;-webkit-text-stroke:3.4cqw #fffdf6;paint-order:stroke fill}
+.io h2{left:4cqw;bottom:4cqw;font:400 46cqw/.95 Galmuri,sans-serif;color:#f4ffff;-webkit-text-stroke:1.5cqw #f4ffff;text-shadow:1.6cqw 0 0 #3d3bd1,-1.6cqw 0 0 #7fe3ff}
+.ju h2{inset:auto 0 4cqw;text-align:center;font:400 33cqw/1 "Bagel Fat One",Jua,sans-serif;letter-spacing:-.04em;color:#ff5a1f;-webkit-text-stroke:4cqw #fff;paint-order:stroke fill;transform:rotate(-4deg)}
+.doha h2{inset:auto 0 2cqw}.doha svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 .8cqw 0 #3a2a8a55)}
+.co h2{inset:0;font:400 31cqw/1 "Black Han Sans",sans-serif;color:#0d0d0d;z-index:0}.co h2 span{position:absolute;top:3cqw;transform:scaleY(1.85);transform-origin:0 0}.co h2 span:first-child{left:.5cqw}.co h2 span:last-child{right:.5cqw}
+
+/* 소식 */
+details{border-bottom:1px solid #e9e9ea}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px}summary::-webkit-details-marker{display:none}
+summary b{font-size:14px;font-weight:700}summary small{font:12px/1 var(--px);color:var(--mu)}
+.tx{padding:4px 0 16px;font-size:13.5px;line-height:1.7}.tx p+p{margin-top:6px}
+.ft{padding:9px 4px 1px;font-size:12.5px;color:#616264;text-align:center}
+
+@media(min-width:720px){
+ .desk{grid-template-columns:minmax(0,1fr) 84px;padding-top:36px}.dash{padding:10px}
+ .tabs{margin-top:60px}.tabs a{writing-mode:horizontal-tb;width:78px;min-height:32px}.tabs a[aria-current]{width:79px}
+ #home{display:grid;grid-template-columns:206px minmax(0,1fr);gap:12px}.pg{padding:16px}
+ .ph{grid-template-columns:minmax(0,1fr)}.ph figure img{width:104px}.ln{grid-template-columns:minmax(0,1fr)}
+ .pg+.pg{margin:0}.pg+.pg::before{inset:40px auto 40px -20px;width:26px;height:auto;background:linear-gradient(#0000 calc(50% - 2.5px),#b1b1b4 0 calc(50% - 1.5px),#ffffff 0 calc(50% + 1.5px),#b1b1b4 0 calc(50% + 2.5px),#0000 0) 0 0/26px 90px repeat-y}
+ .room>img{width:74%}.in{inset:0 13%}.wall{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}.wall article:nth-child(2){border-top:0}
+}
+@media(prefers-reduced-motion:no-preference){.me{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2.2%) rotate(1.2deg)}}}
+</style></head><body>
+<div class="desk">
+<div class="frame"><div class="dash">
+ <div class="tt"><b>밀퓨의 미니홈피</b><span><em id="day" style="font-style:normal"></em></span></div>
+ <main>
+ <div id="home">
+  <section class="pg">
+   <div class="ph"><figure><img data-i="me" alt="밀퓨 프로필 캐릭터" width="710" height="1010"></figure>
+    <div><h1>밀퓨</h1><p>@mmlfu</p><div class="td"><b>today is</b>로코 중독</div></div></div>
+   <p class="bio">안녕하세요, 밀퓨입니다.<br>아이디어가 떠오를 때마다 제작해요.<br>느리게 굴러가요.</p>
+   <div class="ln" id="ln"></div>
+  </section>
+  <section class="pg">
+   <div class="hd"><h2>updated news</h2><a href="#news">more</a></div>
+   <div class="up" id="up"></div>
+   <div class="cnt" id="cnt"></div>
+   <div class="hd"><h2>mini room</h2><a href="https://www.univers.chat/character/6641950d-83e8-45b5-bfe3-8d9ed97dfdde" target="_blank" rel="noopener">코너 클라크의 방</a></div>
+   <div class="room"><img data-i="room" alt="코너 클라크의 방. 12번 유니폼 액자, NMSU 페넌트, 전술 화이트보드, 검은 후드티가 놓인 침대, 잔디 러그와 풋볼, 크리스마스 카드가 붙은 상자가 있다" width="1362" height="1296"><div class="in"><button class="me" id="me" aria-label="밀퓨에게 말 걸기"><img data-i="me" alt=""></button><p class="say" id="say" aria-live="polite"></p></div></div>
+   <div class="hd"><h2>today's character</h2><a href="#characters">more</a></div>
+   <div class="mp"><a class="lcd" id="lcd" target="_blank" rel="noopener"></a><div class="bt"><button id="pv" aria-label="이전 캐릭터"><svg viewBox="0 0 22 22"><path d="M3 4h3v14H3zM19 4v14L7 11z"/></svg></button><button id="pp"></button><button id="nx" aria-label="다음 캐릭터"><svg viewBox="0 0 22 22"><path d="M16 4h3v14h-3zM3 4v14l12-7z"/></svg></button></div><div class="pr"><i id="pr"></i></div></div>
+  </section>
+ </div>
+ <div id="characters" hidden><section class="pg"><div class="hd"><h2>character</h2></div>
+  <div class="fl" id="fl" role="navigation" aria-label="골라 보기"></div><div id="out"></div><div id="groups"></div></section></div>
+ <div id="news" hidden><section class="pg"><div class="hd"><h2>news</h2></div><div id="list"></div></section></div>
+ </main>
+ <p class="ft">후기나 댓글은 캐릭터 페이지에<wbr> 남겨 주세요!</p>
+</div></div>
+<nav class="tabs" aria-label="메뉴"><a href="#home" aria-label="홈">home</a><a href="#characters" aria-label="캐릭터">character</a><a href="#news" aria-label="소식">news</a></nav>
+</div>
+
+<!-- 그림 데이터예요. 여기는 건드리지 말고, 글은 이 아래 "여기만 고치면 돼요" 부분에서 고치세요. -->
+<script>
+const IMG={};</script>
+<script src="assets/p0.js"></script>
+<script src="assets/p1.js"></script>
+<script src="assets/p2.js"></script>
+<script src="assets/p3.js"></script>
+<script src="assets/p4.js"></script>
+<script src="assets/p5.js"></script>
+<script src="assets/p6.js"></script>
+<script src="assets/p7.js"></script>
+<script src="assets/p8.js"></script>
+<script src="assets/p9.js"></script>
+<script>
+document.querySelectorAll('[data-i]').forEach(e=>e.src=IMG[e.dataset.i]);
+</script>
+
+<script>
+{
+/* ── 여기만 고치면 돼요 ──
+   유니챗을 잠깐 숨기고 싶으면 unichat 을 false 로 바꾸세요. 링크와 코너가 같이 사라져요. */
+const unichat=true;
+const sites={
+ caveduck:{name:'케이브덕',url:'https://caveduck.io/ko/user/mmlfu',ch:'https://caveduck.io/ko/characters/'},
+ unichat:{name:'유니챗',url:'https://www.univers.chat/creator/cfef5983-4fa5-426f-9823-ffddbf34741e',ch:'https://www.univers.chat/character/'}
+};
+const series=[
+ {k:'mh',name:'명한대',sub:'밝은 학문으로 지성에 이르다',c:'#12347f'},
+ {k:'nm',name:'NMSU',sub:'노스 미주리 주립대',c:'#c4161f'},
+ {k:'sf',name:'판타지·SF',sub:'카지노, 늑대, 요정, 우주',c:'#4a35d6'},
+ {k:'ro',name:'현대 로맨스',sub:'',c:'#ff6a2b',ink:'#0d0d0d'}
+];
+const cast=[
+ {k:'hun',s:'mh',id:'aa128e07-6be1-4c03-baa6-ccf865496098',name:'이훈혁',line:'명한대에 감자가 유명하다던데?'},
+ {k:'sung',s:'mh',id:'1cf91e90-d748-4ca5-a1f1-cc965ffca97d',name:'남성연',line:'아아... 아침엔 흰 우유, 점심엔 딸기 우유죠, 네에...'},
+ {k:'co',img:'connor',s:'nm',on:'unichat',id:'6641950d-83e8-45b5-bfe3-8d9ed97dfdde',name:'코너',full:'코너 클라크',line:'서먹해진 소꿉친구가 NMSU 주전 쿼터백일 때'},
+ {k:'lucky',s:'sf',id:'238ff96b-7cfb-4663-9480-798bdb85c418',name:'LUCKY 7 HEAVEN',full:'LUCKY 7 HEAVEN in 네오 베가스',line:"7-7-7, Let's go –!!!",flat:1},
+ {k:'gun',s:'sf',id:'3bc4d3f0-4430-4f21-92f1-95778027cff5',name:'백건영',line:'개처럼 따를 것인가, 늑대처럼 물 것인가.'},
+ {k:'isak',s:'sf',id:'16c66972-560d-4ce7-a354-1eee71f6dfa8',name:'문이삭',line:'당신의 귀엽고 사랑스러운 수행 비서 요정!'},
+ {k:'io',s:'sf',id:'3bafd98b-35df-409f-a1b3-e7a9e824e51a',name:'이오',line:'E.C.H.O. Unknown #2147, 당신의 통신을 기다립니다.'},
+ {k:'doha',s:'ro',id:'22c62502-ec11-4aed-920a-6b90e83180d3',name:'윤도하',line:'...잘 컸네.'},
+ {k:'tae',s:'ro',id:'292752d2-2a5d-4b45-8191-f5c29ca0f4f3',name:'백태금',line:'어떡하냐고... 하필 너한테만.',flat:1},
+ {k:'ju',s:'ro',id:'33d82c02-29cc-455d-a89d-52b2110f904b',name:'차주완',line:'<27/올/침대빌려주실분 잠만자고나오겟습니다>'}
+].filter(c=>unichat||c.on!=='unichat');
+const news=[
+ {date:'2026.12.28',kind:'공지',title:'홈페이지를 열었어요',body:['안녕하세요, 밀퓨입니다!','캐릭터 소개랑 작업 소식을 모아둘 곳이 생겼어요! 편하게 놀러 와 주세요 :)']}
+];
+const says=['여기 코너 방이에요!','지금 몰래 들어온 거예요','저 상자는 엄마가 보낸 쿠키래요','버거 광고는 못 본 척해 주세요','편하게 놀러 와 주세요 :)'];
+/* ───────────────── */
+const $=i=>document.getElementById(i);
+const patch=t=>`<svg viewBox="0 0 400 140" aria-hidden="true">${[...t].map((x,i)=>`<g transform="translate(${[70,200,330][i%3]} ${[112,106,113][i%3]}) rotate(${[-6,4,-3][i%3]})" font-family="'Gasoek One','Black Han Sans',sans-serif" font-size="122" text-anchor="middle" stroke-linejoin="round"><text x="2" y="6" fill="#132" stroke="#132" stroke-width="24" opacity=".35">${x}</text><text fill="#fbf6ea" stroke="#fbf6ea" stroke-width="22">${x}</text><text fill="#2b45d6">${x}</text><text fill="none" stroke="#ffcb2e" stroke-width="2.8" stroke-dasharray="7 5" stroke-linecap="round">${x}</text></g>`).join('')}</svg>`;
+const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const chrome=t=>`<svg viewBox="0 0 400 150" aria-hidden="true"><defs><linearGradient id="cg" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset=".42" stop-color="#7cc4ff"/><stop offset=".5" stop-color="#2a5bd8"/><stop offset=".62" stop-color="#b48cff"/><stop offset="1" stop-color="#ffd0ee"/></linearGradient></defs><text x="200" y="118" text-anchor="middle" textLength="372" lengthAdjust="spacingAndGlyphs" font-family="'Black Han Sans','Gasoek One',sans-serif" font-size="132" fill="url(#cg)" stroke="#fff" stroke-width="15" stroke-linejoin="round" paint-order="stroke">${t}</text></svg>`;
+const go='<svg class="ar" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 20L20 6M8 6h12v12"/></svg>',ext='target="_blank" rel="noopener"';
+const on=c=>c.on||'caveduck',plats=Object.keys(sites).filter(p=>unichat||p!=='unichat'),sers=series.filter(s=>cast.some(c=>c.s===s.k)),n=f=>cast.filter(f).length,url=c=>sites[on(c)].ch+c.id;
+const title=c=>c.k==='isak'?patch(c.name):c.k==='doha'?chrome(c.name):c.k==='lucky'?'LUCKY 7\nHEAVEN':c.k==='co'?[...c.name].map(x=>`<span>${x}</span>`).join(''):c.name;
+const poster=(c,w)=>{const f=c.img||c.k,t=`<h2 aria-label="${c.full||c.name}">${title(c)}</h2>`,fg=c.flat?'':`<img loading="lazy" class="fg" src="${IMG[f]}" alt="${c.name} 포스터">`;
+ return `<article class="${w?'wide':''}"><a href="${url(c)}" ${ext}><div class="po ${c.k}"><img loading="lazy" src="${IMG[f+'-bg']}" alt="${c.flat?c.name+' 포스터':''}">${c.k==='co'?t+fg:fg+t}</div><p class="cap"><span class="nm">${c.full||c.name}</span>${esc(c.line)}<span class="on">${sites[on(c)].name}</span></p></a></article>`};
+
+const d=new Date();$('day').textContent=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('.');
+$('ln').innerHTML=plats.map(p=>`<a href="${sites[p].url}" ${ext}><b>${sites[p].name}</b><small>${n(c=>on(c)===p)}</small>${go}</a>`).join('');
+$('up').innerHTML=news.slice(0,4).map((x,i)=>`<a href="#news"><time>${x.date.slice(5)}</time>${x.title}${i?'':'<i>N</i>'}</a>`).join('');
+$('cnt').innerHTML=`<a href="#characters">캐릭터 <b>${cast.length}</b></a><a href="#characters">시리즈 <b>${sers.length}</b></a><a href="#news">소식 <b>${news.length}</b></a>`;
+$('list').innerHTML=news.map((x,i)=>`<details ${i?'':'open'}><summary><b>${x.title}</b><small>${x.date}</small></summary><div class="tx">${x.body.map(p=>`<p>${p}</p>`).join('')}</div></details>`).join('');
+
+let q=0;const talk=()=>{$('say').textContent=says[q++%says.length]};talk();$('me').onclick=talk;
+
+const icon={play:'<svg viewBox="0 0 22 22"><path d="M6 3v16l13-8z"/></svg>',stop:'<svg viewBox="0 0 22 22"><path d="M5 4h4v14H5zM13 4h4v14h-4z"/></svg>'};
+let at=d.getDate()%cast.length,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,bar;
+const load=k=>{at=(k+cast.length)%cast.length;const c=cast[at],s=series.find(x=>x.k===c.s);$('lcd').href=url(c);$('lcd').innerHTML=`<img src="${IMG['t-'+(c.img||c.k)]}" alt=""><span><b>${c.full&&c.k==='co'?c.full:c.name}</b><p>${esc(c.line)}</p></span>`;
+ if(bar)bar.cancel();bar=$('pr').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:6500});bar.onfinish=()=>load(at+1);if(!run)bar.pause()};
+const btn=()=>{$('pp').innerHTML=run?icon.stop:icon.play;$('pp').setAttribute('aria-label',run?'멈추기':'넘겨 보기')};
+$('pp').onclick=()=>{run=!run;run?bar.play():bar.pause();btn()};$('pv').onclick=()=>load(at-1);$('nx').onclick=()=>load(at+1);btn();load(at);
+
+const views=['home','characters','news'];
+const show=()=>{
+ let [v,f]=location.hash.slice(1).split('/');if(!views.includes(v))v='home';
+ views.forEach(i=>$(i).hidden=i!==v);
+ document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='characters'){
+  const isP=plats.includes(f),isS=sers.some(s=>s.k===f);if(!isP&&!isS)f='';
+  const L=cast.filter(c=>!f||(isP?on(c)===f:c.s===f));
+  const chip=(k,t)=>`<a href="#characters${k?'/'+k:''}" ${k===f?'aria-current="page"':''}>${t}</a>`;
+  $('fl').innerHTML=chip('','전체')+plats.map(p=>chip(p,sites[p].name)).join('')+sers.map(s=>chip(s.k,s.name)).join('');
+  $('out').innerHTML=isP?`<a class="pf" href="${sites[f].url}" ${ext}>${sites[f].name} 프로필${go}</a>`:'';
+  $('groups').innerHTML=sers.map(s=>{const g=L.filter(c=>c.s===s.k),m=g.length;return m?`<section class="win"><header><h2>${s.name}</h2><span>${m}</span></header><div class="wall">${g.map((c,i)=>poster(c)).join('')}</div></section>`:''}).join('');
+ }
+};
+addEventListener('hashchange',()=>{const f=location.hash.includes('/')||location.hash==='#characters'&&!$('characters').hidden;show();if(!f)scrollTo(0,0)});
+show();
+}
+</script></body></html>
