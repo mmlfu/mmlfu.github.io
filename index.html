@@ -97,6 +97,7 @@ summary b{font-size:14px;font-weight:700}summary small{font:12px/1 var(--px);col
 }
 @media(prefers-reduced-motion:no-preference){.me{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2.2%) rotate(1.2deg)}}}
 </style></head><body><style>
+.ph figure img.uploaded{width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:3px}.ph figure:has(.uploaded){padding:3px}
 .ph figure{touch-action:manipulation;cursor:pointer;user-select:none;-webkit-touch-callout:none}
 #surprise{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:space-between;font:12px var(--px);background:linear-gradient(#fff,#eeeefa);border:1px solid #c7c5dc;box-shadow:inset 0 -2px #dedbea;border-radius:6px;padding:12px;color:#47416c}
 #surprise b{font:12px var(--pb)}
@@ -272,6 +273,9 @@ function album(){
 $('surprise').onclick=draw
 $('albumBtn').onclick=album
 function renderFeed(){
+ const avatar=document.querySelector('.ph figure img')
+ avatar.src=feed.avatar?host+feed.avatar:IMG.me
+ avatar.classList.toggle('uploaded',!!feed.avatar)
  const base=Object.fromEntries(originals.map(c=>[c.k,c]))
  for(const [k,x] of Object.entries(feed.cards||{})){
   const o=base[k]||{k}
@@ -327,11 +331,16 @@ function form(label,inputs,action,save='저장'){
  btn.disabled=true;$('oops').textContent=''
  try{
  const f=new FormData(e.target),file=f.get('photo')
+ if(e.target.querySelector('[data-reset]'))f.set('remove','on')
  if(file?.size){
- const im=new Image();im.src=URL.createObjectURL(file);await im.decode()
+ const im=new Image();im.src=URL.createObjectURL(file);try{await im.decode()}finally{URL.revokeObjectURL(im.src)}
  const canvas=document.createElement('canvas'),s=Math.min(1,1600/Math.max(im.width,im.height))
  canvas.width=im.width*s;canvas.height=im.height*s
- const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height)
+ const slider=e.target.querySelector('#avaPos'),side=Math.min(im.width,im.height)
+ if(slider)canvas.width=canvas.height=Math.min(800,side)
+ const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+ if(slider)ctx.drawImage(im,(im.width-side)*slider.value/100,(im.height-side)*slider.value/100,side,side,0,0,canvas.width,canvas.height)
+ else ctx.drawImage(im,0,0,canvas.width,canvas.height)
  f.set('photo',await new Promise(r=>canvas.toBlob(r,'image/jpeg',.9)),'image.jpg');f.delete('remove')
  }else f.delete('photo')
  await action(f)
@@ -345,8 +354,8 @@ function login(){
 }
 function menu(msg=''){
  if(!session)return login()
- pop('밀퓨의 작업실',`<b>${msg||'어디를 꾸밀까?'}</b><button id="profileEdit">프로필 · 미니룸 · 말풍선</button><button id="write">+ 새 소식 쓰기</button><select id="editNews"><option value="">소식 수정 · 삭제</option>${feed.posts.map((x,i)=>option(i,x.title,-1)).join('')}</select><button id="newCard">+ 새 캐릭터 등록</button><select id="editChar"><option value="">캐릭터 · 포토카드 수정</option>${all.map((x,i)=>option(i,(x.hidden?'[숨김] ':'')+nameOf(x),-1)).join('')}</select><small>저장하면 방문자에게 공개돼요. 편집 권한은 한 시간 동안 유지돼요.</small><button id="outBtn">로그아웃</button>`)
- $('write').onclick=()=>write();$('newCard').onclick=()=>character();$('profileEdit').onclick=profile
+ pop('밀퓨의 작업실',`<b>${msg||'어디를 꾸밀까?'}</b><button id="avatarEdit">프로필 사진</button><button id="profileEdit">프로필 · 미니룸 · 말풍선</button><button id="write">+ 새 소식 쓰기</button><select id="editNews"><option value="">소식 수정 · 삭제</option>${feed.posts.map((x,i)=>option(i,x.title,-1)).join('')}</select><button id="newCard">+ 새 캐릭터 등록</button><select id="editChar"><option value="">캐릭터 · 포토카드 수정</option>${all.map((x,i)=>option(i,(x.hidden?'[숨김] ':'')+nameOf(x),-1)).join('')}</select><small>저장하면 방문자에게 공개돼요. 편집 권한은 한 시간 동안 유지돼요.</small><button id="outBtn">로그아웃</button>`)
+ $('write').onclick=()=>write();$('newCard').onclick=()=>character();$('profileEdit').onclick=profile;$('avatarEdit').onclick=editAvatar
  $('editNews').onchange=e=>{if(e.target.value)write(feed.posts[e.target.value])}
  $('editChar').onchange=e=>{if(e.target.value)character(all[e.target.value])}
  $('outBtn').onclick=async()=>{try{await post('logout')}catch{}session='';$('pop').close()}
@@ -368,6 +377,32 @@ function character(c){
  if(f.has('hide')&&!cast.some(x=>x.k!==c?.k))throw Error('한 명 이상 남겨 주세요.')
  return save('card',f,c?.k)
  })
+}
+
+function editAvatar(){
+ form('프로필 사진',`<img id="avaPreview" alt="사진 미리보기" style="margin:auto;width:148px;height:148px;object-fit:cover;border-radius:7px"><label>새 사진 선택<input id="avaFile" type="file" name="photo" accept="image/*"></label><label id="avaCrop" hidden>사진 위치<input type="range" min="0" max="100" value="50" id="avaPos"></label><small>프로필에만 적용돼요. 미니룸 속 밀퓨는 그대로예요.</small><button id="avaReset" type="button">기본 밀퓨 그림으로 되돌리기</button>`,async f=>{
+ if(!f.has('photo')&&!f.has('remove'))throw Error('새 사진을 선택해 주세요.')
+ await save('avatar',f)
+ })
+ const preview=$('avaPreview'),input=$('avaFile'),pos=$('avaPos')
+ function display(src,original){
+  preview.src=src;preview.style.objectFit=original?'contain':'cover';pos.value=50;preview.style.objectPosition='center';$('avaCrop').hidden=true
+ }
+ display(feed.avatar?host+feed.avatar:IMG.me,!feed.avatar)
+ input.onchange=()=>{
+  const file=input.files[0]
+  if(!file)return
+  input.removeAttribute('data-reset')
+  const url=URL.createObjectURL(file)
+  display(url,false)
+  preview.onload=()=>{URL.revokeObjectURL(url);$('avaCrop').hidden=preview.naturalWidth===preview.naturalHeight}
+  preview.onerror=()=>{$('oops').textContent='사진을 읽지 못했어요. 다른 파일을 골라 주세요.'}
+ }
+ pos.oninput=()=>preview.style.objectPosition=pos.value+'% '+pos.value+'%'
+ $('avaReset').onclick=()=>{
+  input.value='';input.dataset.reset='1';preview.onload=null;preview.onerror=null
+  display(IMG.me,true);$('oops').textContent='저장하면 기본 그림으로 돌아가요.'
+ }
 }
 
 }
